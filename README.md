@@ -9,7 +9,7 @@ folder statically.
 
 | Screen | Nội dung |
 |---|---|
-| **Trang chủ** | Balance hero, quick actions, Dành cho bạn, **Security Hub widget**, Lời nhắc, Tiện ích, transaction history, tab bar |
+| **Trang chủ** | Balance hero with the **Security Hub icon**, quick actions, Dành cho bạn, Lời nhắc, Tiện ích, transaction history, tab bar |
 | **Hub** | Security overview, quick stats, login-alert banner, 6 category cards |
 | **Thiết bị & phiên đăng nhập** | 1-device policy, active device, flagged login, browser-login lock, device history |
 | **Xác thực & sinh trắc học** | Face ID, PIN, password, VNeID; SBV-mandated locked controls |
@@ -20,11 +20,10 @@ folder statically.
 
 ## Entry point
 
-The Security Hub is reached from a single widget on the home screen, placed
-directly under the **Dành cho bạn** banner. It carries the hub title, a one-line
-summary, and an amber chip surfacing any unresolved alert
-(*1 cảnh báo đăng nhập cần xử lý*). Resolving the alert inside the hub clears the
-chip on the home widget too.
+The Security Hub is reached from a shield icon in the top-right of the home
+screen, stacked directly below the notification bell. It carries an amber dot
+whenever there is an unresolved security alert; resolving the alert inside the
+hub clears the dot.
 
 ## Khoá đăng nhập trên trình duyệt
 
@@ -39,7 +38,7 @@ Controls how Internet Banking on the web can be logged into. Off by default.
 
 - Push / pop screen navigation with iOS-style slide transitions
 - Handle the flagged login (**đổi thiết bị** or **báo cáo**) — clears the hub banner,
-  the home widget chip, and flips the device status dot from amber to green
+  the dot on the home screen's shield icon, and flips the device status dot to green
 - Remove the active device
 - Freeze a card — greys the card art and stamps **ĐÃ KHOÁ**
 - Revoke a third-party app's access — row animates out
