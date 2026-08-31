@@ -543,7 +543,7 @@
       linear-gradient(168deg,#EE4B22 0%,#F16A33 46%,#F59463 100%);
     padding:2px 16px 16px;
   }
-  .home-head{ display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px; }
+  .home-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
   .home-avatar{ display:flex; flex-direction:column; align-items:center; gap:3px; }
   .home-avatar span{
     width:42px;height:42px;border-radius:50%;
@@ -553,7 +553,7 @@
     font-family:var(--font-d); font-weight:700; font-size:13px; color:#fff;
   }
   .home-avatar em{ font-style:normal; font-size:9.5px; font-weight:600; color:#fff; opacity:.92; }
-  .home-head-actions{ display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+  .home-head-actions{ display:flex; align-items:center; gap:10px; }
   .home-iconbtn{
     position:relative;
     width:40px;height:40px;border-radius:50%;
@@ -827,13 +827,16 @@
           <div class="home-head">
             <div class="home-avatar"><span>TM</span><em>Inspire</em></div>
             <div class="home-head-actions">
-              <button class="home-iconbtn" onclick="showToast('Bản minh hoạ — chưa mở màn hình thông báo')" aria-label="Thông báo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                <span class="home-badge">19</span>
-              </button>
               <button class="home-iconbtn" id="homeSecBtn" onclick="navigateTo('hub')" aria-label="Trung tâm bảo mật">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5.2v6.1c0 5 3.4 8.5 8 10.7 4.6-2.2 8-5.7 8-10.7V5.2L12 2Z"/><path d="m9 12 2 2 4-4"/></svg>
                 <span class="home-iconbtn-dot" id="homeSecDot"></span>
+              </button>
+              <button class="home-iconbtn" onclick="showToast('Bản minh hoạ — chưa mở màn hình tìm kiếm')" aria-label="Tìm kiếm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+              </button>
+              <button class="home-iconbtn" onclick="showToast('Bản minh hoạ — chưa mở màn hình thông báo')" aria-label="Thông báo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span class="home-badge">19</span>
               </button>
             </div>
           </div>
