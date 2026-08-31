@@ -533,6 +533,50 @@
     padding:14px; font-size:12.5px; color:var(--ink-soft); font-style:italic;
   }
 
+  /* Browser-login lock */
+  .web-lock-box{
+    margin:0 12px 12px;
+    background:var(--green-tint);
+    border:1px solid #C6E5D6;
+    border-radius:var(--r-sm);
+    padding:12px;
+  }
+  .web-lock-box p{ margin:0 0 10px; font-size:12px; color:#12694A; line-height:1.5; }
+  .web-lock-demo{
+    width:100%; padding:11px;
+    border-radius:var(--pill);
+    font-family:var(--font-b); font-size:12.5px; font-weight:700;
+    background:#fff; border:1px solid #BEDFCF; color:#12694A;
+    cursor:pointer;
+  }
+  .web-lock-off-note{
+    margin:0 12px 12px;
+    padding:11px 12px;
+    background:var(--bg);
+    border-radius:var(--r-sm);
+    font-size:12px; line-height:1.5; color:var(--ink-soft);
+  }
+  .info-modal.approval p{ flex:none; }
+  .approval-meta{ margin-top:16px; }
+  .approval-meta div{
+    display:flex; justify-content:space-between; gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    font-size:13px;
+  }
+  .approval-meta div:last-child{ border-bottom:none; }
+  .approval-meta span:first-child{ color:var(--ink-soft); }
+  .approval-meta span:last-child{ font-weight:600; text-align:right; }
+  .approval-actions{ display:flex; gap:10px; margin-top:auto; padding-top:20px; }
+  .approval-actions button{
+    flex:1; padding:15px;
+    border-radius:var(--pill);
+    font-family:var(--font-b); font-size:14px; font-weight:700;
+    cursor:pointer;
+  }
+  .approval-deny{ background:#fff; border:1.5px solid var(--line); color:var(--red); }
+  .approval-approve{ background:var(--ink); border:none; color:#fff; }
+
   /* Transaction limit rows */
   .limit-row{ padding:15px 14px; }
   .limit-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
@@ -770,6 +814,23 @@
           </div>
         </div>
 
+        <div class="section-label">Đăng nhập trên trình duyệt</div>
+        <div class="card">
+          <div class="row">
+            <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><circle cx="5.2" cy="6.5" r=".7" fill="currentColor" stroke="none"/><circle cx="7.6" cy="6.5" r=".7" fill="currentColor" stroke="none"/><rect x="9.5" y="13" width="5" height="4" rx="1"/><path d="M10.6 13v-1.1a1.4 1.4 0 0 1 2.8 0V13"/></svg></div>
+            <div class="row-main">
+              <p class="row-title">Khoá đăng nhập trên trình duyệt</p>
+              <p class="row-sub" id="webLockSub">Đang tắt · Internet Banking trên web chỉ cần mật khẩu và OTP</p>
+            </div>
+            <button class="switch" id="webLockSwitch" onclick="toggleWebLock(this)"></button>
+          </div>
+          <div class="web-lock-off-note" id="webLockOffNote">Bật để khoá đăng nhập Internet Banking trên trình duyệt. Sau khi bật, mỗi lần đăng nhập trên web sẽ gửi thông báo về ứng dụng này để bạn duyệt.</div>
+          <div class="web-lock-box" id="webLockDetail" style="display:none;">
+            <p>Đăng nhập trên trình duyệt đang được khoá. Mỗi khi có người nhập đúng mật khẩu trên web, chúng tôi gửi thông báo tới ứng dụng này — chỉ khi bạn chạm <b>Duyệt đăng nhập</b> thì phiên web mới được mở.</p>
+            <button class="web-lock-demo" onclick="openWebApproval()">Xem thử thông báo duyệt</button>
+          </div>
+        </div>
+
         <div class="section-label">Lịch sử thiết bị</div>
         <div class="card">
           <div class="row">
@@ -797,6 +858,23 @@
           <h3>Chính sách 1 thiết bị</h3>
           <p>Mỗi tài khoản Techcombank chỉ được phép đăng nhập trên duy nhất 1 thiết bị tại một thời điểm. Khi bạn đăng ký một thiết bị mới, thiết bị đang hoạt động trước đó sẽ tự động bị gỡ để bảo vệ tài khoản của bạn.</p>
           <button class="btn-primary" style="margin-top:20px;" onclick="closeDeviceInfoModal()">Đã hiểu</button>
+        </div>
+      </div>
+
+      <div class="info-modal-backdrop" id="webApprovalModal" onclick="if(event.target===this) closeWebApproval()">
+        <div class="info-modal approval">
+          <h3>Yêu cầu đăng nhập</h3>
+          <p>Có người vừa đăng nhập Internet Banking trên trình duyệt bằng mật khẩu của bạn. Duyệt để mở phiên web, hoặc từ chối nếu không phải bạn.</p>
+          <div class="approval-meta">
+            <div><span>Trình duyệt</span><span>Chrome · Windows 11</span></div>
+            <div><span>Vị trí</span><span>Hà Nội, Việt Nam</span></div>
+            <div><span>Địa chỉ IP</span><span>113.161.44.28</span></div>
+            <div><span>Thời gian</span><span>9:41 · Hôm nay</span></div>
+          </div>
+          <div class="approval-actions">
+            <button class="approval-deny" onclick="resolveWebApproval(false)">Từ chối</button>
+            <button class="approval-approve" onclick="resolveWebApproval(true)">Duyệt đăng nhập</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1139,6 +1217,29 @@
     devicesCard.querySelector('.status-dot').classList.add('ok');
     devicesCard.querySelector('.cluster-sub').textContent = 'Thiết bị đáng tin cậy';
     setDeviceStatusOk();
+  }
+
+  // ---------- Browser-login lock ----------
+  function toggleWebLock(el){
+    el.classList.toggle('on');
+    var on = el.classList.contains('on');
+    document.getElementById('webLockSub').textContent = on
+      ? 'Đang bật · Mỗi lần đăng nhập trên web đều cần bạn duyệt trong ứng dụng'
+      : 'Đang tắt · Internet Banking trên web chỉ cần mật khẩu và OTP';
+    document.getElementById('webLockDetail').style.display = on ? 'block' : 'none';
+    document.getElementById('webLockOffNote').style.display = on ? 'none' : 'block';
+    showToast(on ? 'Đã bật khoá đăng nhập trên trình duyệt' : 'Đã tắt khoá đăng nhập trên trình duyệt');
+  }
+
+  function openWebApproval(){
+    document.getElementById('webApprovalModal').classList.add('show');
+  }
+  function closeWebApproval(){
+    document.getElementById('webApprovalModal').classList.remove('show');
+  }
+  function resolveWebApproval(approved){
+    closeWebApproval();
+    showToast(approved ? 'Đã duyệt đăng nhập trên trình duyệt' : 'Đã từ chối yêu cầu đăng nhập');
   }
 
   // ---------- Card freeze ----------

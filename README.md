@@ -9,7 +9,7 @@ Open it in a browser, or serve the folder statically.
 | Screen | Nội dung |
 |---|---|
 | **Hub** | Security overview, quick stats, login-alert banner, 6 category cards |
-| **Thiết bị & phiên đăng nhập** | 1-device policy, active device, flagged login, device history |
+| **Thiết bị & phiên đăng nhập** | 1-device policy, active device, flagged login, **browser-login lock**, device history |
 | **Xác thực & sinh trắc học** | Face ID, PIN, password, VNeID; SBV-mandated locked controls |
 | **Hạn mức & kiểm soát GD** | Daily transfer / ATM / online limits with usage bars |
 | **Quản lý thẻ** | Card freeze, online / overseas / ATM toggles, second card |
@@ -19,6 +19,10 @@ Open it in a browser, or serve the folder statically.
 ## Working interactions
 
 - Push / pop screen navigation with iOS-style slide transitions
+- **Khoá đăng nhập trên trình duyệt** — opt-in lock on Internet Banking web login.
+  Off by default. Turning it on gates every browser login behind an in-app
+  approval; "Xem thử thông báo duyệt" opens the approval sheet (browser, location,
+  IP, time) with **Duyệt đăng nhập** / **Từ chối**
 - Handle the flagged login (**đổi thiết bị** or **báo cáo**) — clears the hub banner
   and flips the device status dot from amber to green
 - Remove the active device
